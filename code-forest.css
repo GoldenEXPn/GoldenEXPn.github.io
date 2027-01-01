@@ -1,0 +1,38 @@
+/* Code Forest detail: loop diagram, video chapters, result charts. */
+.cf-detail { display: grid; gap: 64px; padding-bottom: 72px; }
+.cf-detail h4 { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 10px; }
+.cf-intro { max-width: 680px; color: #505c54; margin-bottom: 24px; }
+.cf-panel { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.cf-detail picture img { width: 100%; height: auto; }
+.cf-detail > section > .cf-panel { padding: 20px; }
+
+.cf-key { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 16px 0 0; padding: 0; font-size: 13px; color: var(--muted); }
+.cf-key li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--c); }
+
+.cf-player { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.cf-player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.cf-chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cf-chapters li { border-bottom: 1px solid var(--line); }
+.cf-chapters a { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 13px 0; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.cf-chapters a:hover strong, .cf-chapters a[aria-current] strong, .cf-chapters a[aria-current] .cf-n { color: var(--green); }
+.cf-n { font-family: var(--serif); color: var(--muted); }
+.cf-chapters time { color: var(--muted); font-size: 13px; margin-left: 6px; }
+.cf-cap { display: none; color: #505c54; font-size: 14px; line-height: 1.5; margin-top: 5px; }
+.cf-chapters a[aria-current] .cf-cap { display: block; }
+
+.cf-charts { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
+.cf-charts .cf-panel { padding: 24px; }
+.cf-main { grid-row: span 2; display: flex; flex-direction: column; }
+.cf-charts svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.cf-charts figcaption { margin-bottom: 18px; line-height: 1.4; }
+.cf-charts figcaption strong { display: block; font-size: 16px; }
+.cf-charts figcaption span { color: var(--muted); font-size: 13px; }
+.cf-main p { margin: auto 0 0; padding-top: 18px; color: #505c54; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .cf-detail { gap: 48px; padding-bottom: 48px; }
+  .cf-detail > section > .cf-panel { padding: 10px; }
+  .cf-player, .cf-charts { grid-template-columns: minmax(0, 1fr); }
+  .cf-charts .cf-panel { padding: 18px 14px; }
+  .cf-main { grid-row: auto; }
+}
