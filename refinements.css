@@ -24,33 +24,40 @@ h1 {
 }
 
 .hero {
-  grid-template-columns: minmax(0, 1.6fr) minmax(230px, .4fr);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: clamp(40px, 6vw, 80px);
   min-height: 0;
-  align-items: start;
+  align-items: center;
   padding-block: 54px 64px;
 }
 
 .portrait-wrap {
-  width: min(100%, 220px);
+  width: 100%;
   justify-self: center;
 }
 
 .portrait-wrap img {
-  aspect-ratio: 4 / 5;
-  object-position: center;
+  height: auto;
+  aspect-ratio: 1;
+  object-position: 50% 25%;
   border: 7px solid rgba(255, 255, 255, .8);
   border-radius: 22px;
   box-shadow: 12px 12px 0 var(--green-soft);
 }
 
 @media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 40px 52px;
+  }
+
   .hero-copy {
     order: 0;
   }
 
   .portrait-wrap {
     order: 1;
-    width: min(58vw, 220px);
+    width: min(100%, 360px);
   }
 
   .actions {
