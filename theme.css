@@ -1,0 +1,72 @@
+/* Language and light/dark switches, dark colours, Chinese type. */
+.lang-wait body { visibility: hidden; }
+.nav-links { align-items: center; }
+.toggles { display: flex; align-items: center; gap: 6px; }
+.toggles button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: none; color: inherit; font: 650 13px/1 var(--sans); cursor: pointer; }
+.toggles button:hover { border-color: var(--green); color: var(--green); }
+.toggles button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+#theme-toggle { padding: 0; }
+.sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] .sun { display: inline; }
+
+@media (max-width: 760px) {
+  .nav-links { gap: 12px; }
+  .toggles { gap: 4px; }
+  .toggles button { min-width: 34px; height: 34px; padding-inline: 7px; }
+}
+@media (max-width: 380px) {
+  .nav-links a[href$=".pdf"] { display: none; }
+}
+
+/* Chinese */
+html[lang="zh-CN"] {
+  --serif: Georgia, "Source Han Serif SC", "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+html[lang="zh-CN"] :is(h2, h3, h4, .lede) { letter-spacing: 0; line-height: 1.3; }
+html[lang="zh-CN"] :is(h2, .lede) { text-wrap: balance; }
+html[lang="zh-CN"] .section-heading h2 { font-size: clamp(32px, 4.3vw, 54px); }
+html[lang="zh-CN"] em { font-style: normal; }
+html[lang="zh-CN"] :is(.eyebrow, .section-kicker, .project-meta) { letter-spacing: .06em; }
+html[lang="zh-CN"] :is(.bio, .project-copy > p, .timeline p, .cf-intro) { line-height: 1.8; }
+
+/* Dark */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121714;
+  --surface: #1b221e;
+  --ink: #e8ebe4;
+  --muted: #9aa69e;
+  --line: #303a34;
+  --green: #7cc4a0;
+  --green-soft: #24382d;
+  --white: #1b221e;
+}
+[data-theme="dark"] .site-header { background: rgba(18, 23, 20, .9); border-color: var(--line); }
+[data-theme="dark"] .skip-link { color: var(--paper); }
+[data-theme="dark"] .portrait-wrap img { border-color: #2a332e; }
+[data-theme="dark"] :is(.bio, .cf-intro, .cf-cap, .cf-main p, .project-copy > p:not(.project-deck):not(.project-links)) { color: #b6c0b9; }
+[data-theme="dark"] .experience-section { background: #181e1b; }
+[data-theme="dark"] :is(.timeline, .timeline article) { border-color: var(--line); }
+[data-theme="dark"] .education article { background: #212924; }
+[data-theme="dark"] .cf-panel { background: var(--surface); }
+/* The clips have a white background: invert them and turn the hues back. */
+[data-theme="dark"] #cf-video { background: #fff; border-color: #cfc5cb; filter: invert(.89) hue-rotate(180deg); }
+[data-theme="dark"] #cf-video::-webkit-media-controls-panel { filter: invert(1) hue-rotate(180deg); }
+[data-theme="dark"] .cf-key li:nth-child(1) { --c: #a98bea !important; }
+[data-theme="dark"] .cf-key li:nth-child(2) { --c: #ee7070 !important; }
+[data-theme="dark"] .cf-key li:nth-child(3) { --c: #6f9ff0 !important; }
+[data-theme="dark"] .cf-key li:nth-child(4) { --c: #45b377 !important; }
+[data-theme="dark"] .cf-key li:nth-child(5) { --c: #e6b545 !important; }
+[data-theme="dark"] .cf-charts [fill="#17202A"] { fill: #e8ebe4; }
+[data-theme="dark"] .cf-charts [fill="#5F6872"] { fill: #9aa69e; }
+[data-theme="dark"] .cf-charts [fill="#1E8A4C"] { fill: #45b377; }
+[data-theme="dark"] .cf-charts [fill="#2961BE"] { fill: #6f9ff0; }
+[data-theme="dark"] .cf-charts [fill="#8A929C"] { fill: #7f8b84; }
+[data-theme="dark"] .cf-charts [stroke="#17202A"] { stroke: #e8ebe4; }
+[data-theme="dark"] .cf-charts [stroke="#5F6872"] { stroke: #7f8b84; }
+[data-theme="dark"] .cf-charts [stroke="#E3E6EA"] { stroke: #303a34; }
+[data-theme="dark"] .cf-charts [stroke="#1E8A4C"] { stroke: #45b377; }
+[data-theme="dark"] .cf-charts [stroke="#2961BE"] { stroke: #6f9ff0; }
+[data-theme="dark"] .cf-charts [stroke="#8A929C"] { stroke: #7f8b84; }
+[data-theme="dark"] .cf-charts [stroke="#fff"] { stroke: var(--surface); }
